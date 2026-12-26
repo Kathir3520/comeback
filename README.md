@@ -21,7 +21,12 @@ Everything is saved on your device only (localStorage, photos in IndexedDB). No 
 Over plain Wi-Fi this works for trying it out, but installing to the home screen and offline mode
 need HTTPS, so use the free hosting below for daily use.
 
-## Free HTTPS hosting (Netlify)
+## Live app
+
+https://kathir3520.github.io/comeback/ (GitHub Pages, from the `gh-pages` branch).
+To publish a change: `npm run build:pages`, then push the `dist` folder to the `gh-pages` branch.
+
+## Other free HTTPS hosting (Netlify)
 
 1. `npm run build` creates the `dist` folder.
 2. Sign up free at netlify.com, open "Add new site", then "Deploy manually", and drag the `dist` folder in.
