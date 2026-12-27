@@ -53,6 +53,9 @@ function Shell() {
         </header>
       )}
 
+      {new URLSearchParams(window.location.search).has('demo') && !inWorkout && (
+        <div className="bg-accent-soft py-1.5 text-center text-[12px] font-bold text-accent">Demo with sample data. Nothing is saved.</div>
+      )}
       {saveError && (
         <div className="mx-auto max-w-xl px-4 pt-3">
           <Note tone="warn">This device would not save your last change (storage may be full or blocked). Export a backup from Progress.</Note>

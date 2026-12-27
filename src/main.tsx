@@ -9,7 +9,7 @@ const Gallery = lazy(() => import('./screens/Gallery'))
 
 const isGallery = /\/gallery\/?$/.test(window.location.pathname) || window.location.hash.startsWith('#/gallery')
 
-applyTheme(loadState().settings.theme)
+applyTheme(new URLSearchParams(window.location.search).has('demo') ? (new URLSearchParams(window.location.search).get('theme') === 'light' ? 'light' : 'dark') : loadState().settings.theme)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

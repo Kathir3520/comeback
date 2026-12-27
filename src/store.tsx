@@ -4,6 +4,9 @@ import { todayISO } from './lib/date'
 import { getDay, type DayPlan } from './lib/plan'
 import { emptyFoodDay, type AppState, type FoodDay, type Session } from './lib/state'
 import { loadState, saveState } from './lib/storage'
+import { buildDemoState, demoMode } from './lib/demo'
+
+const DEMO = typeof window !== 'undefined' ? demoMode() : null
 
 interface Store {
   state: AppState
@@ -19,7 +22,7 @@ interface Store {
 const Ctx = createContext<Store | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AppState>(() => loadState())
+  const [state, setState] = useState<AppState>(() => (DEMO !== null ? buildDemoState(todayISO(), DEMO) : loadState()))
   const [saveError, setSaveError] = useState(false)
   const [today, setToday] = useState(todayISO())
   const stateRef = useRef(state)
@@ -28,7 +31,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const commit = useCallback((next: AppState) => {
     stateRef.current = next
     setState(next)
-    setSaveError(!saveState(next))
+    if (DEMO === null) setSaveError(!saveState(next))
   }, [])
 
   const update = useCallback(
@@ -54,7 +57,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // Another tab changed the data.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === 'comeback.v1') {
+      if (e.key === 'comeback.v1' && DEMO === null) {
         const next = loadState()
         stateRef.current = next
         setState(next)
