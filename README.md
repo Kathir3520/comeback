@@ -4,10 +4,11 @@
 
 # Comeback
 
-**A personal training app built around one real life: my timetable, my exams, my starting strength and my first pull-up.**
+**My own personal trainer, built for one tough stretch of college life.**
 
-An offline-first Progressive Web App that turns a 12-week return to the gym into one clear screen a day:
-what to train, how heavy to go, what to eat, and how close I am to my first pull-up.
+From late December to March I wanted to get serious about the gym, while classes, CAT exams and study pressure kept coming.
+With only 3-4 days a week to train and never more than 90 minutes a session, I built an app that plans every workout around my timetable,
+tells me exactly what to lift, and steps back on exam days so studies come first.
 
 [**Open the live app**](https://kathir3520.github.io/comeback/) · [Try it with sample data](https://kathir3520.github.io/comeback/?demo&today=2027-02-15) · [See every exercise animation](https://kathir3520.github.io/comeback/#/gallery)
 
@@ -48,13 +49,13 @@ what to train, how heavy to go, what to eat, and how close I am to my first pull
 
 ## Why I built it
 
-I'm a college student going back to the gym after a long break. Generic fitness apps didn't fit my situation:
+I'm a college student going back to the gym after a long break, and I gave myself one focused period, 28 December to 21 March, to build real strength while studying for exams. A personal trainer wasn't an option, and generic fitness apps didn't fit my situation:
 
 - They assume a free calendar. Mine has **CAT 1 exams, study holidays, class Saturdays, a college fest** and **no gym on Tuesdays and Thursdays** during term.
 - They push weight-loss messages and "burn fat" claims. My goal is a **lean, athletic body and my first pull-up**, built steadily, with no body-shaming.
 - They hand beginners programs that are far too hard. My starting point was honest: **dumbbell bench 15 kg x 8-10, 2-3 push-ups, 0 pull-ups.**
 
-So I wrote down my real constraints and built an app that follows them every day, so I don't have to think about it.
+So I wrote down my real constraints and built my own personal trainer: an app that follows them every day, so on busy days I just open it and train.
 
 ## The constraints
 
@@ -63,7 +64,7 @@ These are the rules I gave the project. Every one of them is enforced in code, n
 | Area | Constraint | How the app enforces it |
 | --- | --- | --- |
 | Time | Gym at 4:00 pm, **never more than 90 minutes** | Session clock in the player; at **80 minutes** it suggests going to the cool-down |
-| Timetable | Planned sessions from **28 Dec 2026 to 21 Mar 2027**, up to 4 days a week | The whole schedule is typed data (`src/data/schedule.ts`) and checked by tests |
+| Timetable | Planned sessions from **28 Dec 2026 to 21 Mar 2027**, only **3-4 gym days a week** | The whole schedule is typed data (`src/data/schedule.ts`) and checked by tests |
 | Exams | **Never a workout on a CAT or FAT day** | The day resolver removes workouts on exam days, even ones you move there by hand |
 | Term | **No gym on Tuesday or Thursday** during term | Moving a session to one of those days is refused with a clear reason |
 | Busy weeks | Any gym day can become a **40-minute SHORT** workout | One tap on Today or in the calendar |
